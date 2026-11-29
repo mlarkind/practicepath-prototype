@@ -68,7 +68,7 @@ The risk is that a practice owner could receive and act on a misleading Strong f
 Grok and Lovable
 
 **Development assistance**
-Grok assisted with drafting documentation, shaping the peer feedback response, writing test cases, creating the Lovable prompt, and outlining the demo script. Lovable generated and updated the prototype interface and the sample matching behavior.
+Grok assisted with drafting documentation, shaping the peer feedback response, writing test cases, creating the Lovable prompt, and outlining the demo script. Grok also helped connect the project work to specific course lecture topics and themes (Alignment, Values, & Fairness; Designing AI Systems With Humans in Mind; Employing Current AI Tools; and What Does the Future of AI Look Like?) for the Implementation and Ethics Write-Up. Lovable generated and updated the prototype interface and the sample matching behavior.
 
 **Representative prompts**
 
