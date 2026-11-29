@@ -53,7 +53,8 @@ Peer reviewers asked to see more than three candidates when requirements are fle
 Medical residents and fellows shown are example profiles only. Matching and rationales are simulated. No data is saved. The prototype stops at Accept or Reject. There is no way yet for the practice to connect with, communicate with, or recruit the candidates they want to pursue. A way to show actual residents or fellows was left outside this submitted prototype. All matching uses fixed sample profiles. Next priorities are to expand the sample set and eventually connect real data, add a path from Accept to outreach and hiring, and keep the method guard and fit label rules in place so incomplete input never looks like a strong recommendation. The simulated status should stay clearly labeled.
 
 ## Implementation and Ethics Write Up
-https://docs.google.com/document/d/1nCns9fsYHd6ueGoCRwqGvh3xRmA66qFwPXnY3bFhDPU/edit
+https://drive.google.com/file/d/1PMNTAxnw901t1ahqjMlAi30XB7ga5voo/view
+larkinimplementationethics.pdf
 
 ## Demo Video
 https://drive.google.com/file/d/1oRXsRTOhymfpmcj6sHz_oJPqifY1VPEP/view
