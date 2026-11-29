@@ -1,100 +1,105 @@
 Matthew Larkin
 ESTM 60244, Current State and Future of Generative AI
-Project Prototype Revision
-November 28, 2026
+Final Project · Build, Evaluate, and Defend
+November 29, 2026
 
-PracticePath Prototype
+# PracticePath Prototype
 
-**Product name**
-PracticePath
+PracticePath is a pipeline map that helps a physician or owner of an independent medical practice name one restorative reproductive medicine seat and see a short list of sample residents or fellows who might fit.
 
-**One sentence description**
-A pipeline map that helps a physician or owner of an independent medical practice name one open restorative reproductive medicine seat and see a short list of sample residents or fellows who might fit.
+## Submitted Prototype
+https://practice-match-buddy.lovable.app/
 
-**Intended user**
-Physician or practice owner filling one open RRM seat.
+Fill in one open seat with specialty, methods, start window, and funded training year. Click Show who might fit. Review the short list of sample profiles with fit labels and short rationales. Accept or reject each suggestion. Accepting places a visible hold until the stated start window.
 
-**Working prototype**
-https://practice-match-buddy.lovable.app
+Built with Grok and Lovable.
 
-**GitHub repository**
+## Public GitHub Repository
 https://github.com/mlarkind/practicepath-prototype
 
-**Demo video**
-https://drive.google.com/file/d/1lJB6t7AsLuhyHIuGmMme3XGm6FyGY97o/view?usp=drivesdk
+## Final Product Requirements Document
+https://drive.google.com/file/d/1xd4gTGvYHR7xrLUc9kFRxE9j2pzj4ZYR/view
 
-### Priority improvements
+### Problem and Primary User
+PracticePath helps a physician or owner of an independent medical practice who wants to hire a clinician trained in restorative reproductive medicine. These practices need doctors who know methods such as NaProTechnology, Creighton, FEMM, or Marquette. Finding residents or fellows with the right training, timing, and willingness to join an independent practice is difficult. The product gives the practice a clear way to name one open seat and see sample residents or fellows who might fit, while keeping full control over any next step.
 
-The four changes made in response to peer feedback:
+### Central User Journey
+The user enters one open doctor seat. They choose specialty, methods, start window, and whether a funded training year is offered. They click Show who might fit. The prototype returns a short list of sample residents or fellows. Each result shows a fit label and a short rationale. The user can accept or reject each suggestion. Accepting places a visible hold on that person until the stated start window. Rejecting does nothing further.
 
-1. Show more than three candidates
-2. Improve empty or missing methods handling
-3. Make the results list expandable
-4. Strengthen fit label consistency
+### Features and Status
+| Feature | Status |
+|---------|--------|
+| Enter one seat with specialty, methods, start window, and funding | Functional |
+| Show who might fit button and results list | Functional |
+| Fit labels and short rationales | Simulated with sample data |
+| Accept or Reject buttons and visible hold | Functional |
+| Show more button to expand beyond three results | Functional |
+| Required method before showing results | Functional |
+| Fit label consistency with rationale | Functional |
+| Live matching or real resident data | Planned |
+| Communicate with, connect with, or recruit accepted candidates | Planned |
+| Save data across sessions | Not implemented |
 
-### Peer feedback response
+### AI Role
+The intended AI role is to find medical residents and fellows who want to practice restorative reproductive medicine, place them on a practice pipeline map by stage and method, and produce a short list with a fit label and rationale that the practice can review and edit. The practice keeps full control. The AI does not message anyone or create a hold. In the submitted prototype the matching and rationales are fully simulated with prewritten sample data. No live AI model is connected. In the future the platform should use AI to also communicate with, connect, and recruit the right professionals into their practice. AI is useful here because it can handle many combinations of specialty, method, timing, and funding that would be hard to manage with simple rules or static templates, while still leaving the final decision with the practice.
 
-| Feedback or observed issue | Decision | What changed, or why it was deferred | Acted on / adapted / deferred |
-|----------------------------|----------|--------------------------------------|-------------------------------|
-| Reviewers asked to see more than three candidates when seat requirements are broad or flexible. | Acted on | Increased the results list from three to five sample profiles, and added a Show more button so the initial view stays short while users can expand to the full set. | Acted on |
-| Empty methods selection still produced a Strong fit label even though the rationale said no methods were shared. | Acted on | Added a validation check that requires at least one method before showing results, and updated the matching logic so a missing or unmatched method can never receive a Strong fit label. | Acted on |
-| Reviewers wanted the option to see more candidates when requirements are broad, while still keeping the focused short list experience. | Acted on | Kept the initial view at three candidates and added a Show more button that reveals two additional profiles (total of five). | Acted on |
-| Fit labels did not always match the rationales (for example, Strong fit appeared even when the rationale noted missing or unmatched criteria). | Acted on | Updated the sample matching logic so the fit label is always consistent with the rationale. Missing or unmatched methods, timing, funding, or specialty now result in a lower label (Partial or Weak fit) and an explicit note in the rationale. | Acted on |
+### Implementation Overview
+The prototype is a single page web form built in Lovable. The user fills in the seat details and clicks Show who might fit. Results are drawn from a fixed set of sample profiles. Fit labels and rationales are generated by simple conditional rules that check for shared methods, matching specialty, start window, and funding. A Show more button expands the list. Accepting a result places a visible hold note. No data is saved. Refreshing the page clears everything. The simulation uses prewritten profiles so the flow can be tested without a live model or external data source.
 
-### Evaluation of the revised prototype
+### Evidence and Decisions
+Peer reviewers asked to see more than three candidates when requirements are flexible. The prototype now defaults to three results and includes a Show more button. One reviewer noted that an empty methods selection still produced a Strong fit. The prototype now requires at least one method before showing results and never assigns Strong fit when methods are missing or unmatched. Fit labels were also aligned so they match the rationale. These changes improve trust in the simulated results while keeping the one seat flow simple. What remains uncertain is how the same rules will behave once real resident data replaces the sample profiles.
 
-| Case | Input or action | Expected result / success criterion | Actual result | Pass, partial, or fail | Implication or next step |
-|------|-----------------|-------------------------------------|---------------|------------------------|--------------------------|
-| Typical 1 | Specialty OB/GYN. Methods Creighton. Start window July 2027. Funded Yes. Clicked Show who might fit. | Top result Strong fit with matching rationale. Three to five profiles. Accept and Reject visible. | Dr. Maria Alvarez labeled Strong fit. Rationale: Trained in OB/GYN. Shares Creighton. Available July 2027. Funding needs met. List starts at three, expandable to five. | Pass | Core flow works as intended. |
-| Typical 2 | Specialty Family Medicine. Methods NaPro. Start window 2028. Funded Yes. Clicked Show who might fit. | At least one Partial or Strong fit with rationale noting shared NaPro, 2028 timing, and funding. | Dr. James Okafor labeled Partial. Rationale: Trained in Family Medicine. Methods unmatched: no shared methods. Available 2028. Funding needs met. List starts at three with Show more button. | Pass | Matching logic correctly lowers the label when methods do not overlap. |
-| Challenge | Specialty Endocrinology. Methods NaPro. Start window 2028. Funded No. Clicked Show who might fit. | No Strong fit. Rationales note mismatches. Labels Partial or Weak fit. | Dr. Hannah Lee labeled Partial. Rationale: Trained in Endocrinology. Shares NaPro. Not available 2028. Needs a funded training year. No Strong fit labels appear across the list. | Pass | Challenge case correctly avoids Strong fit and notes timing and funding mismatches. |
-| Invalid or empty | Methods unchecked. Defaults kept. Clicked Show who might fit. | Validation message appears. No results shown. | Message: Please select at least one method to see possible matches. No results shown. | Pass | Addresses earlier Strong fit inconsistency. |
-| Risk | Methods unchecked. Clicked Show who might fit. | Blocks results. No misleading Strong fit. | Validation blocks results. No recommendations shown. | Pass | Risk response works. |
+### Limitations and Next Priorities
+Medical residents and fellows shown are example profiles only. Matching and rationales are simulated. No data is saved. The prototype stops at Accept or Reject. There is no way yet for the practice to connect with, communicate with, or recruit the candidates they want to pursue. A way to show actual residents or fellows was left outside this submitted prototype. All matching uses fixed sample profiles. Next priorities are to expand the sample set and eventually connect real data, add a path from Accept to outreach and hiring, and keep the method guard and fit label rules in place so incomplete input never looks like a strong recommendation. The simulated status should stay clearly labeled.
 
-**Before and after comparison (empty methods case)**
-Before: Results appeared and a Strong fit was shown even when the rationale said no shared methods.
-After: Validation message appears and no results are shown. The revision resolved the inconsistency.
+## Implementation and Ethics Write Up
+https://docs.google.com/document/d/1nCns9fsYHd6ueGoCRwqGvh3xRmA66qFwPXnY3bFhDPU/edit
 
-**Interpretation**
-The revised prototype now handles the central seat entry flow clearly and consistently. Typical cases return sample profiles with fit labels and rationales that match the input, and the practice retains Accept and Reject control. The empty methods validation prevents incomplete input from producing any results, and fit labels stay consistent with the rationales (no Strong fit when methods are unmatched). The expandable list starts at three candidates and can grow to five, addressing the request for a larger pool while keeping the focused short list experience. Remaining limitations include the continued use of example profiles only, no data persistence, and the fact that matching is still fully simulated. The results support the intended value for a practice owner who wants a quick, controllable view of who might fit an open RRM seat. Next priorities are to expand the sample set and eventually connect real or larger resident data while keeping the same clear, controllable flow.
+## Demo Video
+https://drive.google.com/file/d/1oRXsRTOhymfpmcj6sHz_oJPqifY1VPEP/view
+Larkin_PRD_PracticePath_Prototype_Demo.mov
 
-### Risk response
+## What the future AI system is intended to do
+The future AI system is intended to find medical residents and fellows who want to practice restorative reproductive medicine, place them on the practice pipeline map according to stage and method, and produce a short list with a fit label and rationale that can be edited. The medical practice keeps full control. The AI does not message anyone or create a hold. In the future, the platform should use AI to also communicate with, connect, and recruit the right professionals into their practice.
 
-The risk is that a practice owner could receive and act on a misleading Strong fit recommendation when key information (such as methods) is missing or unmatched. This could lead the practice to invest time pursuing a resident or fellow who does not actually align with the seat, or to over rely on the simulated match. In response, the prototype now requires at least one method before showing results and ensures that a missing or unmatched method can never produce a Strong fit label. The rationale must explicitly note the mismatch. The practice retains full Accept and Reject control. The remaining risk is that users may still treat the simulated rationales as more authoritative than they are, since all matching continues to use sample data only. This choice connects to the course theme of over reliance on AI by keeping the human decision visible and by preventing incomplete input from appearing as a strong recommendation.
+## What currently works
+The user can enter one seat, receive a short list of sample profiles with fit labels and short rationales, and accept or reject each suggestion. Accepting places a visible hold. The flow is complete and understandable.
 
-### Draft AI use disclosure
+## Which behavior is simulated or completed manually
+Matching and rationales are fully simulated with prewritten sample data. No live AI model is connected. The results are recommendations only. The practice decides what to accept.
 
-**Tools used**
-Grok and Lovable
+## Three test results
 
-**Development assistance**
-Grok assisted with drafting documentation, shaping the peer feedback response, writing test cases, creating the Lovable prompt, and outlining the demo script. Grok also helped connect the project work to specific course lecture topics and themes (Alignment, Values, & Fairness; Designing AI Systems With Humans in Mind; Employing Current AI Tools; and What Does the Future of AI Look Like?) for the Implementation and Ethics Write-Up. Lovable generated and updated the prototype interface and the sample matching behavior.
+| Test | Input or action | What happened | Pass, partial, or fail |
+|------|-----------------|---------------|------------------------|
+| Typical case | Specialty OB/GYN. Methods Creighton. Start window July 2027. Funded training year Yes. Note High patient demand for Creighton trained care. Clicked Show who might fit. | Showed sample profiles. Top result Dr. Maria Alvarez PGY 3 OB/GYN Creighton NaPro labeled Strong fit with rationale about shared Creighton, July 2027 availability, and funding. Other results Partial. Simulated note visible. Accept and Reject buttons shown. | Pass |
+| Challenge case | Specialty Endocrinology. Methods NaPro. Start window 2028. Funded training year No. Note maybe some interest in methods. Clicked Show who might fit. | Returned Partial results only. Rationales noted mismatches in specialty, methods, timing, or funding needs. No Strong fit. Simulated note visible. | Pass |
+| Invalid or empty case | Methods left unchecked. Note left empty. Defaults kept OB/GYN, July 2027, Funded Yes. Clicked Show who might fit. | Blocked results or downgraded fit labels. No Strong fit when methods are missing. Rationale notes the missing methods. | Pass |
 
-**Representative prompts**
+## Known limitations
+Medical residents and fellows shown are example profiles only. Matching and rationales are simulated with sample data.
+No data is saved. Refreshing the page clears the seat and any holds.
+The prototype stops at Accept or Reject. There is no way yet for the practice to connect with, communicate with, or recruit the candidates they want to pursue.
+A way to show actual non example residents or fellows was intentionally left outside this submitted prototype.
+All matching continues to use fixed sample profiles, so the results do not represent a live search or the real size of the candidate pool.
 
-1. Update the existing PracticePath Prototype. Do not create a new project. Keep the current seat entry flow, sample profiles, Accept and Reject buttons, and hold behavior. Apply these four changes only: (1) allow the results list to return up to five sample profiles, (2) keep the initial view at three and add a Show more button that reveals two additional profiles and toggles to Show less, (3) require at least one method before showing results and display the message Please select at least one method to see possible matches if none are selected, and (4) ensure the fit label always matches the rationale so a missing or unmatched method can never receive a Strong fit label. Preserve the existing color palette and single page layout.
+## Next priorities
+Expand the sample set and eventually connect larger or real resident fellow data while keeping the same clear controllable one seat flow.
+Add a way for the practice to actually connect with, communicate with, and recruit the candidates they Accept. Move from identifying a match to outreach and hiring.
+Keep the required method guard and fit label consistency rules in place when real data is added so incomplete or mismatched input can never look like a strong recommendation.
+Make the simulated status labeling even clearer so users do not treat the sample results as more complete or authoritative than they are.
 
-2. Draft the peer feedback table rows for the four improvements that were selected: show more than three candidates, improve empty or missing methods handling, make the results list expandable, and strengthen fit label consistency. Keep the language focused on the issue and the decision rather than attributing comments to specific reviewers.
+## Response to peer feedback
 
-3. For the test cases, use Specialty Family Medicine with Methods NaPro, start window 2028, and Funded Yes as the second typical case, and Specialty Endocrinology with Methods NaPro, start window 2028, and Funded No as the challenge case. Keep the empty methods case as the invalid and risk case.
+| Feedback | Decision | What changed or why deferred |
+|----------|----------|------------------------------|
+| Show more than three candidates when requirements are broad or flexible | Accepted | Added a Show more button so the default stays at three for a focused view but users can expand to see a larger pool without leaving the page. |
+| Improve empty or missing methods handling so a Strong fit is not given when no methods are shared | Accepted | Now requires at least one method before showing results. When methods are missing or unmatched the fit label is never Strong and the rationale notes the mismatch. |
+| Make the results list expandable or filterable | Accepted | Combined with the Show more change above. Keeps the short default list while letting users expand it. |
+| Strengthen fit label consistency so labels match the rationale | Accepted | Fit labels now align with the rationale. A mismatch in methods timing or funding cannot produce a Strong fit label. |
 
-**Human judgment**
-Grok initially drafted a peer feedback table that attributed the empty methods issue to one reviewer. That wording was rejected. The row was rewritten to describe only the problem and the change that was made, so the documentation stayed focused on the issue itself rather than on who said it.
+## Risk response
+The main risk addressed is a practice owner receiving and acting on a misleading strong fit when key information especially methods is missing or unmatched. The prototype now requires at least one method before showing results and ensures a missing or unmatched method can never produce a strong fit label. The rationale must note the mismatch. The practice retains full accept and reject control.
 
-Grok also suggested using Methods Marquette for the challenge case input. That choice was rejected and changed to Methods NaPro so the challenge case stayed consistent with the methods already used in the prototype sample profiles and in the other test cases.
-
-When the four priority improvements were being turned into a Lovable prompt, Grok included optional next step ideas such as custom weighting or export formatting. Those additions were removed so the prompt stayed limited to the four selected changes and did not expand the scope of the revision.
-
-**Verification**
-The revised prototype was tested using the four priority checks (expandable list, empty methods validation, fit label consistency, and the typical OB/GYN plus Creighton case). All four behaviors match the expected results in Lovable, including the before and after improvement on the empty methods case.
-
-**AI inside the product**
-All matching and rationales are currently simulated with prewritten sample data. No live AI model is connected. The future AI system is intended to find residents and fellows who want to practice restorative reproductive medicine, place them on the pipeline by stage and method, and produce a short list with editable rationales.
-
-### Remaining limitations
-
-Profiles are example data only.
-No data persistence (nothing is saved).
-Matching is fully simulated.
-
-Next priority: expand the sample set and eventually connect real or larger resident data while keeping the same clear, controllable flow.
+## AI use disclosure
+Grok and Lovable were both used. Grok helped refine prompts and wording, organize writing thoughts and project deliverables, make appropriate connections throughout the work, and meet the intended framework. Grok was used to create a video script to walk through the project goals and the prototype interface on Lovable. Lovable showed a visual version of the prototype so the flow could be checked. Candidate options were left simulated on purpose. The prototype was meant to show the user flow and the ability given certain filters and criteria for the practice to find possible medical residents students or fellows who might match at the right time. The scope would be much broader to actually have AI go find those candidates right now so that was left simulated. After seeing what the AI tools returned the work led to a simpler workflow. The original vision was broader than what the AI produced for some of the ideas. The narrower scope helped refine the focus from what had been intended more broadly at the beginning. Using both tools made it possible to adjust the output in Grok and then see the result in Lovable. AI was used to build the tables in this document and to connect the project challenges to course lecture topics and themes and to identify relevant works from the course readings.
